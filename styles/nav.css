@@ -416,3 +416,14 @@ nav.scrolled {
 .search-no-result i {
   color: #f59e0b;
 }
+
+/* Sign out is a <button> in the Next.js port (it calls Supabase signOut). */
+.user-dropdown button.dropdown-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
