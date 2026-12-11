@@ -553,3 +553,58 @@ button.nav-item {
   font-size: 0.92rem;
   cursor: pointer;
 }
+
+/* Per-page styles the legacy admin pages kept in <style> blocks. */
+.alert {
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+.alert-success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+.alert-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+.badge.completed {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.badge.no_show {
+  background: #e5e7eb;
+  color: #374151;
+}
+.appt-no {
+  font-size: 0.75rem;
+  color: #888;
+  font-family: monospace;
+}
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filter-bar select,
+.filter-bar input[type="date"],
+td select {
+  border: 1px solid #f9a8c4;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  background: #fff;
+}
+.card-body {
+  padding: 22px 20px;
+}
+.empty-row {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+}

@@ -23,7 +23,7 @@ export type Patient = {
 export type Appointment = {
   id: string;
   appointment_no: string;
-  status: "pending" | "confirmed" | "cancelled" | "completed";
+  status: "pending" | "confirmed" | "cancelled" | "completed" | "no_show";
   services: { name: string } | null;
   doctors: { name: string } | null;
   time_slots: { slot_date: string; start_time: string; end_time: string } | null;
@@ -47,6 +47,7 @@ const STATUS_CLASS: Record<Appointment["status"], string> = {
   confirmed: "appt-status-confirmed",
   completed: "appt-status-confirmed",
   cancelled: "appt-status-cancelled",
+  no_show: "appt-status-cancelled",
 };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const longDate = (iso: string) => {
@@ -212,7 +213,7 @@ export default function ProfileView({ patient, appointments }: { patient: Patien
                   <div className="appt-card" key={a.id}>
                     <div className="appt-card-header">
                       <span className="appt-no">#{a.appointment_no}</span>
-                      <span className={`appt-status ${STATUS_CLASS[a.status]}`}>{cap(a.status)}</span>
+                      <span className={`appt-status ${STATUS_CLASS[a.status]}`}>{a.status === "no_show" ? "No-show" : cap(a.status)}</span>
                     </div>
                     <div className="appt-card-body">
                       <div className="appt-row">
