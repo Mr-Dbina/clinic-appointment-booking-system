@@ -23,7 +23,7 @@ export default function PatientsTable({ rows }: { rows: Patient[] }) {
 
   return (
     <>
-      <div className="stats-grid" style={{ gridTemplateColumns: "repeat(3,1fr)" }}>
+      <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-icon total"><i className="fa-solid fa-users"></i></div>
           <div className="stat-info"><p>Total Patients</p><h2>{rows.length}</h2></div>
@@ -65,7 +65,7 @@ export default function PatientsTable({ rows }: { rows: Patient[] }) {
                   <td>{p.phone || "—"}</td>
                   <td>{p.dob || "—"}</td>
                   <td>{p.location || "—"}</td>
-                  <td>{p.appointments}</td>
+                  <td className="num">{p.appointments}</td>
                   <td>{p.registered}</td>
                   <td><span className={`badge ${p.status}`}>{p.status === "active" ? "Active" : "Inactive"}</span></td>
                 </tr>

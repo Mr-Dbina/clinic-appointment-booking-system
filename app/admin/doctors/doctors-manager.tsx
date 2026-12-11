@@ -80,7 +80,7 @@ export default function DoctorsManager({ doctors, departments }: { doctors: Doct
     <>
       {error && <div className="alert alert-error">{error}</div>}
 
-      <div className="stats-grid" style={{ gridTemplateColumns: "repeat(3,1fr)" }}>
+      <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-icon blue"><i className="fa-solid fa-user-doctor"></i></div>
           <div className="stat-info"><p>Total Doctors</p><h2>{doctors.length}</h2></div>
@@ -95,7 +95,7 @@ export default function DoctorsManager({ doctors, departments }: { doctors: Doct
         </div>
       </div>
 
-      <div className="section-card" style={{ marginBottom: 24 }}>
+      <div className="section-card">
         <div className="section-header"><h2>{editing ? "Edit Doctor" : "Add New Doctor"}</h2></div>
         <form className="card-body" onSubmit={save}>
           <div className="form-grid">

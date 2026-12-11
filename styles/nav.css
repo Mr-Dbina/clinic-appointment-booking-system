@@ -427,3 +427,71 @@ nav.scrolled {
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Next.js port: the icons are real <button>s (keyboard and screen reader friendly). */
+button.nav-icon,
+button.search-icon,
+button.search-clear {
+  border: 0;
+  background: none;
+  font: inherit;
+  padding: 0;
+}
+button.nav-icon {
+  background: #f4f4f4;
+}
+button.nav-icon:hover {
+  background: #ececec;
+}
+button.search-icon {
+  display: flex;
+  align-items: center;
+}
+.search-box:not(.open) button.search-icon {
+  margin-left: 0;
+}
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-result-item {
+  text-decoration: none;
+}
+.search-result-item span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.search-result-item small {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+.bell-summary {
+  padding: 8px 18px;
+  font-size: 0.8rem;
+  color: var(--gray);
+  border-bottom: 1px solid #f0f0f0;
+}
+.bell-empty a {
+  font-size: 0.88rem;
+  color: var(--pink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.bell-empty a:hover {
+  text-decoration: underline;
+}
+a.notif-card {
+  text-decoration: none;
+  color: inherit;
+}
+.notif-status--completed {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.notif-status--no_show {
+  background: #e5e7eb;
+  color: #374151;
+}
+.search-box:not(.open) .search-clear {
+  display: none;
+}

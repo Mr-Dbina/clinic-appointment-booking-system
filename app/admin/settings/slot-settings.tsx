@@ -54,12 +54,12 @@ export default function SlotSettings({
     <>
       {msg && <div className={`alert alert-${msg.type}`}>{msg.text}</div>}
 
-      <div className="section-card" style={{ marginBottom: 24 }}>
+      <div className="section-card">
         <div className="section-header">
           <h2>Generate Time Slots</h2>
         </div>
         <form className="card-body" onSubmit={generate}>
-          <p style={{ marginBottom: 16, color: "#666", fontSize: ".9rem" }}>
+          <p className="card-note">
             Creates 30-minute slots from 08:00 to 17:00, Monday to Friday, 3 patients each, for every active doctor.
             Slots that already exist are not changed.
           </p>
@@ -109,7 +109,7 @@ export default function SlotSettings({
                 <tr key={s.id}>
                   <td>{s.doctor}</td>
                   <td>{s.time}</td>
-                  <td>{s.booked}</td>
+                  <td className="num">{s.booked}</td>
                   <td>
                     <select
                       aria-label={`Max patients for ${s.doctor} ${s.time}`}

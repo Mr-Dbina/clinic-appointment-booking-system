@@ -70,7 +70,7 @@ export default function ServicesManager({ services, departments }: { services: S
     <>
       {error && <div className="alert alert-error">{error}</div>}
 
-      <div className="section-card" style={{ marginBottom: 24 }}>
+      <div className="section-card">
         <div className="section-header"><h2>{editing ? "Edit Service" : "Add New Service"}</h2></div>
         <form className="card-body" onSubmit={save}>
           <div className="form-grid">
@@ -130,9 +130,9 @@ export default function ServicesManager({ services, departments }: { services: S
                 <tr key={s.id}>
                   <td>{i + 1}</td>
                   <td>{s.name}</td>
-                  <td style={{ whiteSpace: "normal", maxWidth: 240 }}>{s.description}</td>
+                  <td className="wrap">{s.description || "—"}</td>
                   <td>{deptName(s.department_id)}</td>
-                  <td>{peso(s.price)}</td>
+                  <td className="num">{peso(s.price)}</td>
                   <td><span className={`badge ${s.status}`}>{s.status === "active" ? "Active" : "Inactive"}</span></td>
                   <td>
                     <div className="action-btns">

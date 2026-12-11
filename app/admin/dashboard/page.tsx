@@ -79,7 +79,7 @@ export default async function DashboardPage() {
           </div>
         ))}
         <div className="stat-card">
-          <div className="stat-icon blue" style={{ background: "#dbeafe", color: "#1e40af" }}>
+          <div className="stat-icon">
             <i className="fa-solid fa-users"></i>
           </div>
           <div className="stat-info">
@@ -88,7 +88,7 @@ export default async function DashboardPage() {
           </div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon" style={{ background: "#ede9fe", color: "#6d28d9" }}>
+          <div className="stat-icon">
             <i className="fa-solid fa-user-doctor"></i>
           </div>
           <div className="stat-info">

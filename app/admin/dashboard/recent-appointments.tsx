@@ -24,7 +24,7 @@ export default function RecentAppointments({ rows }: { rows: Row[] }) {
     <div className="section-card">
       <div className="section-header">
         <h2>Recent Appointments</h2>
-        <a href="/admin/appointments" style={{ fontSize: ".85rem", color: "var(--pink)", textDecoration: "none" }}>
+        <a href="/admin/appointments" className="link-more">
           View all &rarr;
         </a>
         <div className="search-bar">
@@ -50,7 +50,7 @@ export default function RecentAppointments({ rows }: { rows: Row[] }) {
           <tbody>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={8} style={{ textAlign: "center", padding: 30, color: "#888" }}>
+                <td colSpan={8} className="empty-row">
                   No appointments yet.
                 </td>
               </tr>

@@ -52,7 +52,7 @@ export default function AppointmentsTable({ rows }: { rows: Appt[] }) {
     <>
       {error && <div className="alert alert-error">{error}</div>}
 
-      <div className="stats-grid" style={{ marginBottom: 20 }}>
+      <div className="stats-grid">
         {(["pending", "confirmed", "completed", "cancelled"] as const).map((s) => (
           <div className="stat-card" key={s}>
             <div className={`stat-icon ${s === "completed" ? "total" : s}`}>
@@ -118,7 +118,7 @@ export default function AppointmentsTable({ rows }: { rows: Appt[] }) {
                   <td>{r.doctor}</td>
                   <td>{r.date}</td>
                   <td>{r.time}</td>
-                  <td>{r.fee === null ? "—" : peso(r.fee)}</td>
+                  <td className="num">{r.fee === null ? "—" : peso(r.fee)}</td>
                   <td>
                     {r.payment ? (
                       <select

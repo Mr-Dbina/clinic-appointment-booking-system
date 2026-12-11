@@ -66,11 +66,9 @@ export default function AdminLayout({
               <strong>Admin</strong>
               Logged in as Admin
             </div>
-            <div style={{ marginTop: 10 }}>
-              <LogoutButton className="nav-item">
-                <i className="fa-solid fa-right-from-bracket"></i> Logout
-              </LogoutButton>
-            </div>
+            <LogoutButton className="nav-item">
+              <i className="fa-solid fa-right-from-bracket"></i> Logout
+            </LogoutButton>
           </div>
         </aside>
 

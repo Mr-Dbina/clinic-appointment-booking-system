@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Happy Care Clinic",
-  icons: { icon: "/images/logo.png" },
+  icons: { icon: "/images/logo.png", shortcut: "/images/logo.png", apple: "/images/logo.png" },
 };
 
 // Same fonts and icon set as the original shared/head.php.
