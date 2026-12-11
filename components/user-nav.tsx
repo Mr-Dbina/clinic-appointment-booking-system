@@ -5,7 +5,8 @@ import LogoutButton from "./logout-button";
 
 // Port of legacy/shared/nav.php + public/js/nav.js. Pair with styles/nav.css.
 // shortcut: search results and notifications are not wired yet (no pages/API to point at); port them with those pages.
-export default function UserNav() {
+// loggedIn comes from the server page (getCurrentUser); logged-out visitors get a Sign In link instead of the user menu.
+export default function UserNav({ loggedIn }: { loggedIn: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState<"user" | "bell" | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -70,17 +71,21 @@ export default function UserNav() {
           </div>
         </div>
 
-        <div className="nav-icon user-menu-toggle" onClick={toggle("user")}>
-          <i className="fa-solid fa-user"></i>
-          <div className={`user-dropdown${menu === "user" ? " open" : ""}`}>
-            <a href="/users/profile" className="dropdown-item">
-              <i className="fa-solid fa-user"></i> Profile
-            </a>
-            <LogoutButton className="dropdown-item signout">
-              <i className="fa-solid fa-right-from-bracket"></i> Sign out
-            </LogoutButton>
+        {loggedIn ? (
+          <div className="nav-icon user-menu-toggle" onClick={toggle("user")}>
+            <i className="fa-solid fa-user"></i>
+            <div className={`user-dropdown${menu === "user" ? " open" : ""}`}>
+              <a href="/users/profile" className="dropdown-item">
+                <i className="fa-solid fa-user"></i> Profile
+              </a>
+              <LogoutButton className="dropdown-item signout">
+                <i className="fa-solid fa-right-from-bracket"></i> Sign out
+              </LogoutButton>
+            </div>
           </div>
-        </div>
+        ) : (
+          <a href="/auth/login">Sign In</a>
+        )}
       </div>
     </nav>
   );

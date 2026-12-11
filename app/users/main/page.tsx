@@ -2,7 +2,7 @@
 import "@/styles/nav.css";
 import "@/styles/index.css";
 import "@/styles/footer.css";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import UserNav from "@/components/user-nav";
 
 export const metadata = { title: "Home | Happy Care Clinic" };
@@ -53,9 +53,10 @@ const DEPARTMENT_CARDS = [
 
 export default async function MainPage() {
   const supabase = await createClient();
-  const [{ data: doctors }, { data: departments }] = await Promise.all([
+  const [{ data: doctors }, { data: departments }, user] = await Promise.all([
     supabase.from("doctors").select("id, name, specialty").eq("status", "active").order("created_at"),
     supabase.from("departments").select("name, services(id)").eq("services.status", "active"),
+    getCurrentUser(),
   ]);
 
   const serviceCount = new Map((departments ?? []).map((d) => [d.name, d.services.length]));
@@ -63,7 +64,7 @@ export default async function MainPage() {
 
   return (
     <>
-      <UserNav />
+      <UserNav loggedIn={user !== null} />
 
       <div className="hero">
         <div className="hero-text">
