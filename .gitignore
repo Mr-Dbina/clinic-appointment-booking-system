@@ -45,3 +45,5 @@ next-env.d.ts
 storages/logs/
 storages/uploads/
 .env
+# oh-my-claudecode tool state
+.omc/
