@@ -1,7 +1,7 @@
 import "@/styles/login.css";
 import "@/styles/forgot.css";
 import "@/styles/verify-email.css";
-import AuthHero from "@/components/auth-hero";
+import AuthBrand from "@/components/auth-brand";
 import VerifyForm from "./verify-form";
 
 export const metadata = { title: "Verify Email | Happy Care Clinic" };
@@ -12,33 +12,22 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
 
   return (
     <div className="page">
-      <div className="left">
-        <div className="card">
-          <a href="/auth/register" className="back-link">
-            <i className="fa-solid fa-arrow-left"></i> Back
-          </a>
+      <div className="card">
+        <AuthBrand />
+        <a href="/auth/register" className="back-link">
+          <i className="fa-solid fa-arrow-left"></i> Back to registration
+        </a>
 
-          <p className="welcome">Verify Email</p>
-          <h1>
-            Confirm your
-            <br />
-            email address
-          </h1>
+        <h1>Confirm your email address</h1>
 
-          <VerifyForm email={typeof email === "string" ? email : ""} />
+        <VerifyForm email={typeof email === "string" ? email : ""} />
 
-          <div className="divider"></div>
+        <div className="divider"></div>
 
-          <p className="register">
-            Already confirmed? <a href="/auth/login">Sign in</a>
-          </p>
-        </div>
+        <p className="register">
+          Already confirmed? <a href="/auth/login">Log in</a>
+        </p>
       </div>
-
-      <AuthHero
-        lines={["CHECK", "YOUR", "EMAIL", "INBOX"]}
-        sub="Open the confirmation link we sent you, or enter the 6-digit code from the same email."
-      />
     </div>
   );
 }

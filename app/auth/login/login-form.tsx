@@ -37,7 +37,7 @@ export default function LoginForm() {
       return setMessage({ text: error.message, type: "error" });
     }
 
-    setMessage({ text: "✅ Login successful! Redirecting…", type: "success" });
+    setMessage({ text: "Logged in. Redirecting…", type: "success" });
     router.refresh();
     // Full page load, not router.push: login.css is global and would leak into the next page (see app/layout.tsx).
     window.location.replace(data.user.app_metadata?.role === "admin" ? "/admin/dashboard" : "/users/main");
@@ -58,35 +58,35 @@ export default function LoginForm() {
       )}
 
       <div className="field">
-        <input type="email" placeholder="Email Address" autoComplete="email" aria-label="Email Address" {...register("email")} />
+        <label htmlFor="email">Email</label>
+        <div className="control">
+          <input id="email" type="email" autoComplete="email" {...register("email")} />
+        </div>
       </div>
       <div className="field">
-        <input
-          type={showPwd ? "text" : "password"}
-          placeholder="Password"
-          autoComplete="current-password"
-          aria-label="Password"
-          {...register("password")}
-        />
-        <button
-          type="button"
-          className="icon clickable"
-          onClick={() => setShowPwd((v) => !v)}
-          aria-label={showPwd ? "Hide password" : "Show password"}
-        >
-          <i className={showPwd ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
-        </button>
+        <label htmlFor="password">Password</label>
+        <div className="control">
+          <input id="password" type={showPwd ? "text" : "password"} autoComplete="current-password" {...register("password")} />
+          <button
+            type="button"
+            className="icon clickable"
+            onClick={() => setShowPwd((v) => !v)}
+            aria-label={showPwd ? "Hide password" : "Show password"}
+          >
+            <i className={showPwd ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
+          </button>
+        </div>
       </div>
       <div className="row-mid">
         {/* shortcut: not wired, same as legacy; Supabase sessions already persist via cookies */}
         <label>
           <input type="checkbox" /> Keep me logged in
         </label>
-        <a href="/auth/forgot-password">Forgot Password?</a>
+        <a href="/auth/forgot-password">Forgot password?</a>
       </div>
 
       <button type="submit" className="btn-login" disabled={isSubmitting}>
-        <span>{isSubmitting ? "Signing in…" : "Log in"}</span>
+        {isSubmitting ? "Logging in…" : "Log in"}
       </button>
     </form>
   );

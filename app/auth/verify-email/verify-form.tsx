@@ -56,7 +56,7 @@ export default function VerifyForm({ email }: { email: string }) {
     setBusy(false);
     if (error) return setMessage({ text: error.message, type: "error" });
 
-    setMessage({ text: "✅ Email verified! Redirecting…", type: "success" });
+    setMessage({ text: "Email confirmed. Redirecting…", type: "success" });
     window.location.replace(data.session ? "/users/main" : "/auth/login");
   }
 
@@ -67,7 +67,7 @@ export default function VerifyForm({ email }: { email: string }) {
       email,
       options: { emailRedirectTo: `${window.location.origin}/auth/verify-email` },
     });
-    setResend(error ? `❌ ${error.message}` : "✅ New email sent!");
+    setResend(error ? error.message : "New email sent.");
   }
 
   if (!email) {
@@ -80,9 +80,7 @@ export default function VerifyForm({ email }: { email: string }) {
   return (
     <>
       <p className="sub">
-        We sent a confirmation link and 6-digit code to
-        <br />
-        <strong style={{ color: "var(--pink)" }}>{email}</strong>
+        We sent a confirmation link and a 6-digit code to <strong>{email}</strong>. Open the link, or enter the code below.
       </p>
 
       <form onSubmit={verify} noValidate>
@@ -123,13 +121,13 @@ export default function VerifyForm({ email }: { email: string }) {
               </>
             ) : (
               <button type="button" onClick={resendEmail}>
-                Resend Email
+                Resend email
               </button>
             ))}
         </div>
 
         <button type="submit" className="btn-login" disabled={busy}>
-          <span>{busy ? "Verifying…" : "Verify Code"}</span>
+          {busy ? "Verifying…" : "Verify code"}
         </button>
       </form>
     </>

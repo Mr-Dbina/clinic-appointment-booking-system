@@ -9,27 +9,30 @@ import DobPicker from "./dob-picker";
 import AddressPicker, { type Address } from "./address-picker";
 
 // Messages and order match legacy/public/js/register.js.
-const schema = z.object({
-  firstName: z.string().trim().min(1, "Please enter your first and last name."),
-  lastName: z.string().trim().min(1, "Please enter your first and last name."),
-  email: z.string().trim().min(1, "Please enter your email address.").pipe(z.email("Please enter a valid email address.")),
-  phone: z.string().trim().min(1, "Please enter your phone number."),
-  dob: z.string().min(1, "Please select your date of birth."),
-  sex: z.enum(["male", "female"], "Please select your sex."),
-  region: z.string().min(1, "Please select your complete address."),
-  province: z.string(), // empty for regions without provinces (NCR)
-  city: z.string().min(1, "Please select your complete address."),
-  barangay: z.string().min(1, "Please select your complete address."),
-  password: z.string().min(8, "Password must be at least 8 characters."),
-  terms: z.boolean().refine((v) => v, "You must agree to the Terms of Service."),
-});
+const schema = z
+  .object({
+    firstName: z.string().trim().min(1, "Please enter your first and last name."),
+    lastName: z.string().trim().min(1, "Please enter your first and last name."),
+    email: z.string().trim().min(1, "Please enter your email address.").pipe(z.email("Please enter a valid email address.")),
+    phone: z.string().trim().min(1, "Please enter your phone number."),
+    dob: z.string().min(1, "Please select your date of birth."),
+    sex: z.enum(["male", "female"], "Please select your sex."),
+    region: z.string().min(1, "Please select your complete address."),
+    province: z.string(), // empty for regions without provinces (NCR)
+    city: z.string().min(1, "Please select your complete address."),
+    barangay: z.string().min(1, "Please select your complete address."),
+    password: z.string().min(8, "Password must be at least 8 characters."),
+    confirm: z.string(),
+    terms: z.boolean().refine((v) => v, "You must agree to the Terms of Service."),
+  })
+  .refine((v) => v.password === v.confirm, { message: "Passwords do not match.", path: ["confirm"] });
 
 type Values = z.infer<typeof schema>;
 type Message = { text: string; type: "error" | "success" };
-const ORDER: (keyof Values)[] = ["firstName", "lastName", "email", "phone", "dob", "sex", "region", "city", "barangay", "password", "terms"];
+const ORDER: (keyof Values)[] = ["firstName", "lastName", "email", "phone", "dob", "sex", "region", "city", "barangay", "password", "confirm", "terms"];
 
 export default function RegisterForm() {
-  const [showPwd, setShowPwd] = useState(false);
+  const [show, setShow] = useState({ password: false, confirm: false });
   const [message, setMessage] = useState<Message | null>(null);
   const {
     register,
@@ -51,6 +54,7 @@ export default function RegisterForm() {
       city: "",
       barangay: "",
       password: "",
+      confirm: "",
       terms: false,
     },
   });
@@ -81,7 +85,7 @@ export default function RegisterForm() {
 
     if (error) return setMessage({ text: error.message, type: "error" });
 
-    setMessage({ text: "✅ Account created! Redirecting…", type: "success" });
+    setMessage({ text: "Account created. Redirecting…", type: "success" });
     // Full page loads: each page's CSS is global (see app/layout.tsx).
     if (data.session) window.location.replace("/users/main");
     else window.location.replace(`/auth/verify-email?email=${encodeURIComponent(v.email)}`);
@@ -108,64 +112,79 @@ export default function RegisterForm() {
         </div>
       )}
 
-      <div className="field-row">
+      <div className="grid">
         <div className="field">
-          <input type="text" placeholder="First Name" autoComplete="given-name" aria-label="First Name" {...register("firstName")} />
+          <label htmlFor="firstName">First name</label>
+          <div className="control">
+            <input id="firstName" type="text" autoComplete="given-name" {...register("firstName")} />
+          </div>
         </div>
         <div className="field">
-          <input type="text" placeholder="Last Name" autoComplete="family-name" aria-label="Last Name" {...register("lastName")} />
+          <label htmlFor="lastName">Last name</label>
+          <div className="control">
+            <input id="lastName" type="text" autoComplete="family-name" {...register("lastName")} />
+          </div>
         </div>
-      </div>
-      <div className="field">
-        <input type="email" placeholder="Email Address" autoComplete="email" aria-label="Email Address" {...register("email")} />
-      </div>
-      <div className="field">
-        <input type="tel" placeholder="Phone Number" autoComplete="tel" aria-label="Phone Number" {...register("phone")} />
-      </div>
-      <div className="field-row">
+
+        <div className="field">
+          <label htmlFor="email">Email</label>
+          <div className="control">
+            <input id="email" type="email" autoComplete="email" {...register("email")} />
+          </div>
+        </div>
+        <div className="field">
+          <label htmlFor="phone">Phone number</label>
+          <div className="control">
+            <input id="phone" type="tel" autoComplete="tel" placeholder="09XX XXX XXXX" {...register("phone")} />
+          </div>
+        </div>
+
         <DobPicker onChange={(iso) => setValue("dob", iso)} />
         <div className="field">
-          <select className={sex ? undefined : "unselected"} aria-label="Sex" {...register("sex")}>
-            <option value="" disabled>
-              Sex
-            </option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-          </select>
-          <span className="icon">
-            <i className="fa-solid fa-chevron-down"></i>
-          </span>
+          <label htmlFor="sex">Sex</label>
+          <div className="control">
+            <select id="sex" className={sex ? undefined : "unselected"} {...register("sex")}>
+              <option value="" disabled>
+                Select
+              </option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+            <span className="icon">
+              <i className="fa-solid fa-chevron-down"></i>
+            </span>
+          </div>
+        </div>
+
+        <AddressPicker onChange={setAddress} />
+
+        {(["password", "confirm"] as const).map((key) => (
+          <div className="field" key={key}>
+            <label htmlFor={key}>{key === "password" ? "Password" : "Confirm password"}</label>
+            <div className="control">
+              <input id={key} type={show[key] ? "text" : "password"} autoComplete="new-password" {...register(key)} />
+              <button
+                type="button"
+                className="icon clickable"
+                onClick={() => setShow((v) => ({ ...v, [key]: !v[key] }))}
+                aria-label={show[key] ? "Hide password" : "Show password"}
+              >
+                <i className={show[key] ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
+              </button>
+            </div>
+          </div>
+        ))}
+
+        <div className="terms-row span-2">
+          <input type="checkbox" id="terms" {...register("terms")} />
+          <label htmlFor="terms">
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of Happy Care Clinic.
+          </label>
         </div>
       </div>
 
-      <AddressPicker onChange={setAddress} />
-
-      <div className="field">
-        <input
-          type={showPwd ? "text" : "password"}
-          placeholder="Password"
-          autoComplete="new-password"
-          aria-label="Password"
-          {...register("password")}
-        />
-        <button
-          type="button"
-          className="icon clickable"
-          onClick={() => setShowPwd((v) => !v)}
-          aria-label={showPwd ? "Hide password" : "Show password"}
-        >
-          <i className={showPwd ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
-        </button>
-      </div>
-      <div className="terms-row">
-        <input type="checkbox" id="terms" {...register("terms")} />
-        <label htmlFor="terms">
-          I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of Happy Care Clinic.
-        </label>
-      </div>
-      <div className="divider"></div>
       <button type="submit" className="btn-register" disabled={isSubmitting}>
-        <span>{isSubmitting ? "Creating account…" : "Register"}</span>
+        {isSubmitting ? "Creating account…" : "Create account"}
       </button>
     </form>
   );

@@ -44,7 +44,7 @@ export default function AdminLayout({
 
       <div className="layout">
         <aside className={`sidebar${open ? " open" : ""}`}>
-          <a className="sidebar-brand" href="/users/main">
+          <a className="sidebar-brand" href="/admin/dashboard">
             {/* eslint-disable-next-line @next/next/no-img-element -- admin.css sizes it */}
             <img src="/images/logo.png" alt="Logo" />
             <span>

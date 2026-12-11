@@ -30,7 +30,7 @@ export default function ForgotForm() {
     });
     if (error) return setMessage({ text: error.message, type: "error" });
     setSent(true);
-    setMessage({ text: "✅ Reset link sent! Check your email.", type: "success" });
+    setMessage({ text: "Reset link sent. Check your inbox and spam folder.", type: "success" });
   }
 
   function onInvalid(errors: FieldErrors<Values>) {
@@ -41,19 +41,13 @@ export default function ForgotForm() {
     <>
       <div className="steps">
         <div className="step-dot active"></div>
-        <div className="step-line"></div>
         <div className={`step-dot${sent ? " active" : ""}`}></div>
-        <div className="step-line"></div>
         <div className="step-dot"></div>
       </div>
 
-      <p className="welcome">Reset Password</p>
-      <h1>
-        Forgot your
-        <br />
-        password?
-      </h1>
-      <p className="sub">Enter your email and we&apos;ll send you a password reset link.</p>
+      <p className="eyebrow">Step {sent ? 2 : 1} of 3</p>
+      <h1>Reset your password</h1>
+      <p className="sub">Enter your account email. We&apos;ll send a link to set a new password.</p>
 
       <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate>
         {message && (
@@ -63,14 +57,14 @@ export default function ForgotForm() {
         )}
 
         <div className="field">
-          <input type="email" placeholder="Email Address" autoComplete="email" aria-label="Email Address" {...register("email")} />
-          <span className="icon">
-            <i className="fa-solid fa-envelope"></i>
-          </span>
+          <label htmlFor="email">Email</label>
+          <div className="control">
+            <input id="email" type="email" autoComplete="email" {...register("email")} />
+          </div>
         </div>
 
-        <button type="submit" className="btn-login" disabled={isSubmitting} style={{ marginTop: 6 }}>
-          <span>{isSubmitting ? "Sending…" : sent ? "Resend Link" : "Send Reset Link"}</span>
+        <button type="submit" className="btn-login" disabled={isSubmitting}>
+          {isSubmitting ? "Sending…" : sent ? "Resend link" : "Send reset link"}
         </button>
       </form>
     </>

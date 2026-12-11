@@ -84,64 +84,67 @@ export default function AddressPicker({ onChange }: { onChange: (address: Addres
   const hits = Array.isArray(items) && q ? items.filter((i) => i.name.toLowerCase().includes(q)) : items;
 
   return (
-    <div className={`addr-wrapper${open ? " focused" : ""}`} ref={wrapper}>
-      <button type="button" className="addr-pill" onClick={toggle} aria-expanded={open}>
-        <i className="fa-solid fa-location-dot addr-icon"></i>
-        <span id="addressPillText" className={names.length ? undefined : "placeholder"}>
-          {names.length ? names.join(" / ") : "Region / Province / City / Barangay"}
-        </span>
-        <i className="fa-solid fa-chevron-down addr-chevron"></i>
-      </button>
-      <div className={`addr-dropdown${open ? " open" : ""}`}>
-        <input
-          ref={search}
-          type="text"
-          className="addr-search"
-          placeholder={`Search ${LABELS[step].toLowerCase()}…`}
-          autoComplete="off"
-          aria-label={`Search ${LABELS[step].toLowerCase()}`}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") setOpen(false);
-            if (e.key === "Enter") e.preventDefault(); // don't submit the form
-          }}
-        />
-        <div className="addr-list">
-          {hits === "loading" && (
-            <div className="addr-loading">
-              <i className="fa-solid fa-spinner fa-spin"></i> Loading {LABELS[step].toLowerCase()}…
-            </div>
-          )}
-          {hits === "error" && (
-            <div className="addr-no-result">
-              <i className="fa-solid fa-circle-exclamation"></i> Failed to load. Try again.
-            </div>
-          )}
-          {Array.isArray(hits) && (
-            <>
-              <div className="addr-step-header">
-                <i className={`fa-solid fa-${ICONS[step]}`}></i> Select {LABELS[step]}
+    <div className={`field span-2${open ? " focused" : ""}`} ref={wrapper}>
+      <label htmlFor="address">Address</label>
+      <div className="control">
+        <button id="address" type="button" className={`trigger${open ? " open" : ""}`} onClick={toggle} aria-expanded={open}>
+          <i className="fa-solid fa-location-dot addr-icon"></i>
+          <span id="addressPillText" className={names.length ? undefined : "placeholder"}>
+            {names.length ? names.join(" / ") : "Region, province, city or municipality, barangay"}
+          </span>
+          <i className="fa-solid fa-chevron-down addr-chevron"></i>
+        </button>
+        <div className={`addr-dropdown${open ? " open" : ""}`}>
+          <input
+            ref={search}
+            type="text"
+            className="addr-search"
+            placeholder={`Search ${LABELS[step].toLowerCase()}…`}
+            autoComplete="off"
+            aria-label={`Search ${LABELS[step].toLowerCase()}`}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setOpen(false);
+              if (e.key === "Enter") e.preventDefault(); // don't submit the form
+            }}
+          />
+          <div className="addr-list">
+            {hits === "loading" && (
+              <div className="addr-loading">
+                <i className="fa-solid fa-spinner fa-spin"></i> Loading {LABELS[step].toLowerCase()}…
               </div>
-              {hits.length === 0 && (
-                <div className="addr-no-result">
-                  <i className="fa-solid fa-circle-exclamation"></i> No results found
+            )}
+            {hits === "error" && (
+              <div className="addr-no-result">
+                <i className="fa-solid fa-circle-exclamation"></i> Failed to load. Try again.
+              </div>
+            )}
+            {Array.isArray(hits) && (
+              <>
+                <div className="addr-step-header">
+                  <i className={`fa-solid fa-${ICONS[step]}`}></i> Select {LABELS[step]}
                 </div>
-              )}
-              {hits.map((item) => (
-                <div
-                  key={item.code}
-                  className="addr-item"
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    pick(item);
-                  }}
-                >
-                  {item.name}
-                </div>
-              ))}
-            </>
-          )}
+                {hits.length === 0 && (
+                  <div className="addr-no-result">
+                    <i className="fa-solid fa-circle-exclamation"></i> No results found
+                  </div>
+                )}
+                {hits.map((item) => (
+                  <div
+                    key={item.code}
+                    className="addr-item"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      pick(item);
+                    }}
+                  >
+                    {item.name}
+                  </div>
+                ))}
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>

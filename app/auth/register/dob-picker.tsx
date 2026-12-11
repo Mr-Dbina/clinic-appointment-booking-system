@@ -73,123 +73,127 @@ export default function DobPicker({ onChange }: { onChange: (iso: string) => voi
   const daysInMonth = new Date(view.year, view.month + 1, 0).getDate();
 
   return (
-    <div className="field" ref={field} style={{ position: "relative" }}>
-      <button
-        type="button"
-        className={`dob-trigger${selected ? "" : " placeholder"}${open ? " open" : ""}`}
-        onClick={() => {
-          setEditMode(false);
-          setOpen((o) => !o);
-        }}
-      >
-        {selected ? `${short(selected)} ${selected.getDate()}, ${selected.getFullYear()}` : "Date of Birth"}
-      </button>
-      <span className="icon">
-        <i className="fa-solid fa-calendar-days"></i>
-      </span>
+    <div className="field" ref={field}>
+      <label htmlFor="dob">Date of birth</label>
+      <div className="control">
+        <button
+          id="dob"
+          type="button"
+          className={`trigger${selected ? "" : " placeholder"}${open ? " open" : ""}`}
+          onClick={() => {
+            setEditMode(false);
+            setOpen((o) => !o);
+          }}
+        >
+          {selected ? `${short(selected)} ${selected.getDate()}, ${selected.getFullYear()}` : "Select date"}
+        </button>
+        <span className="icon">
+          <i className="fa-solid fa-calendar-days"></i>
+        </span>
 
-      <div className={`dob-cal${open ? " active" : ""}`}>
-        {open && (
-          <>
-            <div className="dob-header">
-              <div className="dob-header-label">Select date</div>
-              <div className="dob-header-date">
-                {selected ? `${DAYS[selected.getDay()]}, ${short(selected)} ${selected.getDate()}` : "Select date"}
+        <div className={`dob-cal${open ? " active" : ""}`}>
+          {open && (
+            <>
+              <div className="dob-header">
+                <div className="dob-header-label">Date of birth</div>
+                <div className="dob-header-date">
+                  {selected ? `${DAYS[selected.getDay()]}, ${short(selected)} ${selected.getDate()}` : "Select date"}
+                </div>
+                <button type="button" className="dob-edit-btn" aria-label="Type the date" onClick={() => (editMode ? setEditMode(false) : startEdit())}>
+                  <i className="fa-solid fa-pen"></i>
+                </button>
               </div>
-              <button type="button" className="dob-edit-btn" aria-label="Type the date" onClick={() => (editMode ? setEditMode(false) : startEdit())}>
-                <i className="fa-solid fa-pen"></i>
-              </button>
-            </div>
 
-            {!editMode ? (
-              <div>
-                <div className="dob-nav">
-                  <button type="button" className="dob-nav-btn" aria-label="Previous month" onClick={() => changeMonth(-1)}>
-                    <i className="fa-solid fa-chevron-left"></i>
-                  </button>
-                  <span className="dob-month-label">
-                    {MONTHS[view.month]} {view.year}
-                  </span>
-                  <button type="button" className="dob-nav-btn" aria-label="Next month" onClick={() => changeMonth(1)}>
-                    <i className="fa-solid fa-chevron-right"></i>
-                  </button>
-                </div>
-                <div className="dob-day-headers">
-                  {DAYS.map((d, i) => (
-                    <span key={i}>{d[0]}</span>
-                  ))}
-                </div>
-                <div className="dob-grid">
-                  {Array.from({ length: firstDay }, (_, i) => (
-                    <div key={`e${i}`} className="dob-day empty" />
-                  ))}
-                  {Array.from({ length: daysInMonth }, (_, i) => {
-                    const date = new Date(view.year, view.month, i + 1);
-                    const future = date > today;
-                    const cls =
-                      "dob-day" +
-                      (future ? " disabled" : "") +
-                      (sameDay(date, today) ? " today" : "") +
-                      (selected && sameDay(date, selected) ? " selected" : "");
-                    return (
-                      <button key={i} type="button" className={cls} disabled={future} onClick={() => select(date)}>
-                        {i + 1}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="dob-cal-footer">
-                  <button type="button" className="dob-clear" onClick={() => select(null)}>
-                    Clear
-                  </button>
-                  <button type="button" className="dob-today" onClick={() => select(new Date())}>
-                    Today
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div>
-                <div className="dob-edit-wrap">
-                  <p className="dob-edit-label">Enter Date</p>
-                  <div className="dob-edit-fields">
-                    {(
-                      [
-                        ["month", "Month", 1, 12, "MM"],
-                        ["day", "Day", 1, 31, "DD"],
-                        ["year", "Year", 1900, 2099, "YYYY"],
-                      ] as const
-                    ).map(([key, label, min, max, ph], i) => (
-                      <div key={key} style={{ display: "contents" }}>
-                        {i > 0 && <span className="dob-edit-sep">/</span>}
-                        <div className="dob-edit-group">
-                          <label htmlFor={`dobEdit-${key}`}>{label}</label>
-                          <input
-                            id={`dobEdit-${key}`}
-                            type="number"
-                            min={min}
-                            max={max}
-                            placeholder={ph}
-                            value={edit[key]}
-                            onChange={(e) => setEdit((v) => ({ ...v, [key]: e.target.value }))}
-                          />
-                        </div>
-                      </div>
+              {!editMode ? (
+                <div>
+                  <div className="dob-nav">
+                    <button type="button" className="dob-nav-btn" aria-label="Previous month" onClick={() => changeMonth(-1)}>
+                      <i className="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <span className="dob-month-label">
+                      {MONTHS[view.month]} {view.year}
+                    </span>
+                    <button type="button" className="dob-nav-btn" aria-label="Next month" onClick={() => changeMonth(1)}>
+                      <i className="fa-solid fa-chevron-right"></i>
+                    </button>
+                  </div>
+                  <div className="dob-day-headers">
+                    {DAYS.map((d, i) => (
+                      <span key={i}>{d[0]}</span>
                     ))}
                   </div>
-                  <p className="dob-edit-format">Format: MM/DD/YYYY</p>
+                  <div className="dob-grid">
+                    {Array.from({ length: firstDay }, (_, i) => (
+                      <div key={`e${i}`} className="dob-day empty" />
+                    ))}
+                    {Array.from({ length: daysInMonth }, (_, i) => {
+                      const date = new Date(view.year, view.month, i + 1);
+                      const future = date > today;
+                      const cls =
+                        "dob-day" +
+                        (future ? " disabled" : "") +
+                        (sameDay(date, today) ? " today" : "") +
+                        (selected && sameDay(date, selected) ? " selected" : "");
+                      return (
+                        <button key={i} type="button" className={cls} disabled={future} onClick={() => select(date)}>
+                          {i + 1}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="dob-cal-footer">
+                    <button type="button" className="dob-clear" onClick={() => select(null)}>
+                      Clear
+                    </button>
+                    <button type="button" className="dob-today" onClick={() => select(new Date())}>
+                      Today
+                    </button>
+                  </div>
                 </div>
-                <div className="dob-cal-footer">
-                  <button type="button" className="dob-clear" onClick={() => setEditMode(false)}>
-                    Cancel
-                  </button>
-                  <button type="button" className="dob-today" onClick={confirmEdit}>
-                    OK
-                  </button>
+              ) : (
+                <div>
+                  <div className="dob-edit-wrap">
+                    <p className="dob-edit-label">Enter Date</p>
+                    <div className="dob-edit-fields">
+                      {(
+                        [
+                          ["month", "Month", 1, 12, "MM"],
+                          ["day", "Day", 1, 31, "DD"],
+                          ["year", "Year", 1900, 2099, "YYYY"],
+                        ] as const
+                      ).map(([key, label, min, max, ph], i) => (
+                        <div key={key} style={{ display: "contents" }}>
+                          {i > 0 && <span className="dob-edit-sep">/</span>}
+                          <div className="dob-edit-group">
+                            <label htmlFor={`dobEdit-${key}`}>{label}</label>
+                            <input
+                              id={`dobEdit-${key}`}
+                              type="number"
+                              min={min}
+                              max={max}
+                              placeholder={ph}
+                              value={edit[key]}
+                              onChange={(e) => setEdit((v) => ({ ...v, [key]: e.target.value }))}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="dob-edit-format">Format: MM/DD/YYYY</p>
+                  </div>
+                  <div className="dob-cal-footer">
+                    <button type="button" className="dob-clear" onClick={() => setEditMode(false)}>
+                      Cancel
+                    </button>
+                    <button type="button" className="dob-today" onClick={confirmEdit}>
+                      OK
+                    </button>
+                  </div>
                 </div>
-              </div>
-            )}
-          </>
-        )}
+              )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

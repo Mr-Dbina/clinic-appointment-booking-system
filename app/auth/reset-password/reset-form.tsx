@@ -17,11 +17,11 @@ type Values = z.infer<typeof schema>;
 type Message = { text: string; type: "error" | "success" };
 
 const LEVELS = [
-  { label: "", color: "#f0c0cc", pct: 0 },
-  { label: "Weak", color: "#ef4444", pct: 25 },
-  { label: "Fair", color: "#f97316", pct: 50 },
-  { label: "Good", color: "#eab308", pct: 75 },
-  { label: "Strong", color: "#22c55e", pct: 100 },
+  { label: "", color: "#e2e8f0", pct: 0 },
+  { label: "Weak", color: "#dc2626", pct: 25 },
+  { label: "Fair", color: "#d97706", pct: 50 },
+  { label: "Good", color: "#ca8a04", pct: 75 },
+  { label: "Strong", color: "#16a34a", pct: 100 },
 ];
 
 function strength(v: string) {
@@ -55,7 +55,7 @@ export default function ResetForm() {
     const { error } = await supabase.auth.updateUser({ password });
     if (error) return setMessage({ text: error.message, type: "error" });
 
-    setMessage({ text: "✅ Password reset! Redirecting to login…", type: "success" });
+    setMessage({ text: "Password updated. Redirecting to log in…", type: "success" });
     // Same as legacy: log in again with the new password. Full page load keeps per-page CSS isolated.
     await supabase.auth.signOut();
     setTimeout(() => window.location.replace("/auth/login"), 2000);
@@ -73,7 +73,7 @@ export default function ResetForm() {
       onClick={() => setShow((s) => ({ ...s, [key]: !s[key] }))}
       aria-label={show[key] ? "Hide password" : "Show password"}
     >
-      <i className={show[key] ? "fa-solid fa-lock-open" : "fa-solid fa-lock"}></i>
+      <i className={show[key] ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
     </button>
   );
 
@@ -86,38 +86,30 @@ export default function ResetForm() {
       )}
 
       <div className="field">
-        <input
-          type={show.password ? "text" : "password"}
-          placeholder="New Password"
-          autoComplete="new-password"
-          aria-label="New Password"
-          {...register("password")}
-        />
-        {eye("password")}
+        <label htmlFor="password">New password</label>
+        <div className="control">
+          <input id="password" type={show.password ? "text" : "password"} autoComplete="new-password" {...register("password")} />
+          {eye("password")}
+        </div>
       </div>
 
       <div className="strength-wrap">
         <div className="strength-bar">
           <div className="strength-fill" style={{ width: `${lvl.pct}%`, background: lvl.color }}></div>
         </div>
-        <div className="strength-label" style={{ color: lvl.color }}>
-          {lvl.label}
-        </div>
+        <div className="strength-label">{lvl.label}</div>
       </div>
 
       <div className="field">
-        <input
-          type={show.confirm ? "text" : "password"}
-          placeholder="Confirm Password"
-          autoComplete="new-password"
-          aria-label="Confirm Password"
-          {...register("confirm")}
-        />
-        {eye("confirm")}
+        <label htmlFor="confirm">Confirm password</label>
+        <div className="control">
+          <input id="confirm" type={show.confirm ? "text" : "password"} autoComplete="new-password" {...register("confirm")} />
+          {eye("confirm")}
+        </div>
       </div>
 
-      <button type="submit" className="btn-login" disabled={isSubmitting} style={{ marginTop: 6 }}>
-        <span>{isSubmitting ? "Resetting…" : "Reset Password"}</span>
+      <button type="submit" className="btn-login" disabled={isSubmitting}>
+        {isSubmitting ? "Saving…" : "Save new password"}
       </button>
     </form>
   );

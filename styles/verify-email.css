@@ -1,55 +1,57 @@
-/* From the inline <style> of legacy/auth/verify_otp.php (back link and steps are in forgot.css). */
+/* Verify-email page only, on top of login.css and forgot.css: OTP boxes and resend line. */
 .otp-row {
   display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin: 6px 0 18px;
+  justify-content: space-between;
+  gap: 8px;
 }
 .otp-box {
   width: 48px;
-  height: 58px;
-  border: 2px solid var(--input-border);
-  border-radius: 14px;
-  font-family: "Ponomar", serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--text);
+  height: 52px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   text-align: center;
-  background: rgba(255, 255, 255, 0.9);
   outline: none;
+  caret-color: var(--cyan);
   transition:
-    border-color 0.25s,
-    box-shadow 0.25s;
-  caret-color: var(--pink);
-}
-.otp-box:focus {
-  border-color: var(--pink);
-  box-shadow: 0 0 0 3px rgba(255, 39, 104, 0.12);
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 .otp-box.filled {
-  border-color: var(--pink);
+  border-color: var(--muted);
+}
+.otp-box:focus {
+  border-color: var(--cyan);
+  box-shadow: var(--ring);
 }
 
 .resend-row {
   text-align: center;
-  font-size: 0.83rem;
+  font-size: 13px;
   color: var(--sub);
-  margin-bottom: 16px;
 }
 .resend-row button {
-  color: var(--pink);
-  font-weight: 700;
   background: none;
   border: none;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: inherit;
   padding: 0;
+  color: var(--cyan-dark);
+  font-weight: 500;
+  cursor: pointer;
 }
 .resend-row button:hover {
-  opacity: 0.7;
+  text-decoration: underline;
 }
 .countdown {
-  color: var(--sub);
-  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+@media (max-width: 400px) {
+  .otp-box {
+    width: 40px;
+    height: 48px;
+  }
 }
