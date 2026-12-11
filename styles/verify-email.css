@@ -24,7 +24,7 @@
   border-color: var(--muted);
 }
 .otp-box:focus {
-  border-color: var(--cyan);
+  border-color: var(--focus);
   box-shadow: var(--ring);
 }
 

@@ -15,6 +15,19 @@
   }
 }
 
+.privacy-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
 .terms-row {
   display: flex;
   align-items: flex-start;
@@ -138,7 +151,7 @@
   font-weight: 600;
 }
 .dob-day.selected {
-  background: var(--text);
+  background: var(--rose);
   color: #ffffff;
 }
 .dob-day:disabled {
@@ -220,7 +233,7 @@
   width: 76px;
 }
 .dob-edit-group input:focus {
-  border-color: var(--cyan);
+  border-color: var(--focus);
   box-shadow: var(--ring);
 }
 .dob-edit-sep {

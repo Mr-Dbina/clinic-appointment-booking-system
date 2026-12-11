@@ -9,8 +9,8 @@ export default function LoginPage() {
     <div className="page">
       <div className="card">
         <AuthBrand />
-        <h1>Log in</h1>
-        <p className="sub">Use the email and password you registered with.</p>
+        <h1>Welcome back to Happy Care Clinic</h1>
+        <p className="sub">Log in with the email and password you registered with to book and manage your visits.</p>
 
         <LoginForm />
 
