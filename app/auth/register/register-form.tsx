@@ -112,80 +112,90 @@ export default function RegisterForm() {
         </div>
       )}
 
-      <div className="grid">
-        <div className="field">
-          <label htmlFor="firstName">First name</label>
-          <div className="control">
-            <input id="firstName" type="text" autoComplete="given-name" {...register("firstName")} />
+      <div className="rows">
+        <div className="row row-name">
+          <div className="field">
+            <label htmlFor="firstName">First name</label>
+            <div className="control">
+              <input id="firstName" type="text" autoComplete="given-name" {...register("firstName")} />
+            </div>
           </div>
-        </div>
-        <div className="field">
-          <label htmlFor="lastName">Last name</label>
-          <div className="control">
-            <input id="lastName" type="text" autoComplete="family-name" {...register("lastName")} />
+          <div className="field">
+            <label htmlFor="lastName">Last name</label>
+            <div className="control">
+              <input id="lastName" type="text" autoComplete="family-name" {...register("lastName")} />
+            </div>
           </div>
-        </div>
-
-        <div className="field">
-          <label htmlFor="email">Email</label>
-          <div className="control">
-            <input id="email" type="email" autoComplete="email" {...register("email")} />
-          </div>
-        </div>
-        <div className="field">
-          <label htmlFor="phone">Phone number</label>
-          <div className="control">
-            <input id="phone" type="tel" autoComplete="tel" placeholder="09XX XXX XXXX" {...register("phone")} />
-          </div>
+          <DobPicker onChange={(iso) => setValue("dob", iso)} />
         </div>
 
-        <DobPicker onChange={(iso) => setValue("dob", iso)} />
-        <div className="field">
-          <label htmlFor="sex">Sex</label>
-          <div className="control">
-            <select id="sex" className={sex ? undefined : "unselected"} {...register("sex")}>
-              <option value="" disabled>
-                Select
-              </option>
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-            </select>
-            <span className="icon">
-              <i className="fa-solid fa-chevron-down"></i>
-            </span>
+        <div className="row row-contact">
+          <div className="field">
+            <label htmlFor="sex">Sex</label>
+            <div className="control">
+              <select id="sex" className={sex ? undefined : "unselected"} {...register("sex")}>
+                <option value="" disabled>
+                  Select
+                </option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+              <span className="icon">
+                <i className="fa-solid fa-chevron-down"></i>
+              </span>
+            </div>
+          </div>
+          <div className="field">
+            <label htmlFor="phone">Phone number</label>
+            <div className="control">
+              <input id="phone" type="tel" autoComplete="tel" placeholder="09XX XXX XXXX" {...register("phone")} />
+            </div>
+          </div>
+          <div className="field">
+            <label htmlFor="email">Email address</label>
+            <div className="control">
+              <input id="email" type="email" autoComplete="email" {...register("email")} />
+            </div>
           </div>
         </div>
 
         <AddressPicker onChange={setAddress} />
 
-        {(["password", "confirm"] as const).map((key) => (
-          <div className="field" key={key}>
-            <label htmlFor={key}>{key === "password" ? "Password" : "Confirm password"}</label>
-            <div className="control">
-              <input id={key} type={show[key] ? "text" : "password"} autoComplete="new-password" {...register(key)} />
-              <button
-                type="button"
-                className="icon clickable"
-                onClick={() => setShow((v) => ({ ...v, [key]: !v[key] }))}
-                aria-label={show[key] ? "Hide password" : "Show password"}
-              >
-                <i className={show[key] ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
-              </button>
+        <div className="row">
+          {(["password", "confirm"] as const).map((key) => (
+            <div className="field" key={key}>
+              <label htmlFor={key}>{key === "password" ? "Password" : "Confirm password"}</label>
+              <div className="control">
+                <input id={key} type={show[key] ? "text" : "password"} autoComplete="new-password" {...register(key)} />
+                <button
+                  type="button"
+                  className="icon clickable"
+                  onClick={() => setShow((v) => ({ ...v, [key]: !v[key] }))}
+                  aria-label={show[key] ? "Hide password" : "Show password"}
+                >
+                  <i className={show[key] ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
-
-        <div className="terms-row span-2">
-          <input type="checkbox" id="terms" {...register("terms")} />
-          <label htmlFor="terms">
-            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of Happy Care Clinic.
-          </label>
+          ))}
         </div>
       </div>
 
-      <button type="submit" className="btn-register" disabled={isSubmitting}>
-        {isSubmitting ? "Creating account…" : "Create account"}
-      </button>
+      <div className="terms-row">
+        <input type="checkbox" id="terms" {...register("terms")} />
+        <label htmlFor="terms">
+          I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of Happy Care Clinic.
+        </label>
+      </div>
+
+      <div className="actions">
+        <p className="privacy-note">
+          <i className="fa-solid fa-lock"></i> Your personal health details are encrypted and kept private
+        </p>
+        <button type="submit" className="btn-register" disabled={isSubmitting}>
+          {isSubmitting ? "Creating account…" : "Create Account"}
+        </button>
+      </div>
     </form>
   );
 }

@@ -13,13 +13,13 @@ export type Address = { region: string; province: string; city: string; barangay
 export default function AddressPicker({ onChange }: { onChange: (address: Address) => void }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
-  const started = useRef(false);
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   // Index = step. A region without provinces (NCR) leaves index 1 null.
   const [picked, setPicked] = useState<(Place | null)[]>([null, null, null, null]);
   const [items, setItems] = useState<Place[] | "loading" | "error">("loading");
   const [query, setQuery] = useState("");
+  const [noProvince, setNoProvince] = useState(false);
 
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -46,6 +46,7 @@ export default function AddressPicker({ onChange }: { onChange: (address: Addres
       const res = await fetch(url);
       if (!res.ok) throw new Error(`PSGC ${res.status}`);
       const data: Place[] = await res.json();
+      if (s === 1) setNoProvince(data.length === 0);
       if (s === 1 && data.length === 0) return load(2, p);
       setItems(data.sort((a, b) => a.name.localeCompare(b.name)));
     } catch (e) {
@@ -54,20 +55,17 @@ export default function AddressPicker({ onChange }: { onChange: (address: Addres
     }
   }
 
-  function toggle(e: React.MouseEvent) {
+  function toggle(e: React.MouseEvent, s: number) {
     e.stopPropagation();
-    if (open) return setOpen(false);
+    if (open && step === s) return setOpen(false);
     setOpen(true);
-    if (!started.current) {
-      started.current = true;
-      load(0, picked);
-    }
+    load(s, picked);
     setTimeout(() => search.current?.focus(), 0);
   }
 
   function pick(item: Place) {
-    const next = [...picked];
-    next[step] = item;
+    // Changing an earlier level clears the levels below it.
+    const next = picked.map((p, i) => (i < step ? p : i === step ? item : null));
     setPicked(next);
     onChange({
       region: next[0]?.name ?? "",
@@ -79,74 +77,89 @@ export default function AddressPicker({ onChange }: { onChange: (address: Addres
     else setOpen(false);
   }
 
-  const names = picked.filter((p): p is Place => p !== null).map((p) => p.name);
   const q = query.toLowerCase().trim();
   const hits = Array.isArray(items) && q ? items.filter((i) => i.name.toLowerCase().includes(q)) : items;
 
+  // A column opens once the level above it is picked; NCR-style regions skip Province.
+  const enabled = (i: number) =>
+    i === 0 || (i === 1 ? !noProvince && !!picked[0] : !!picked[i - 1] || (i === 2 && noProvince && !!picked[0]));
+
   return (
-    <div className={`field span-2${open ? " focused" : ""}`} ref={wrapper}>
-      <label htmlFor="address">Address</label>
-      <div className="control">
-        <button id="address" type="button" className={`trigger${open ? " open" : ""}`} onClick={toggle} aria-expanded={open}>
-          <i className="fa-solid fa-location-dot addr-icon"></i>
-          <span id="addressPillText" className={names.length ? undefined : "placeholder"}>
-            {names.length ? names.join(" / ") : "Region, province, city or municipality, barangay"}
-          </span>
-          <i className="fa-solid fa-chevron-down addr-chevron"></i>
-        </button>
-        <div className={`addr-dropdown${open ? " open" : ""}`}>
-          <input
-            ref={search}
-            type="text"
-            className="addr-search"
-            placeholder={`Search ${LABELS[step].toLowerCase()}…`}
-            autoComplete="off"
-            aria-label={`Search ${LABELS[step].toLowerCase()}`}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") setOpen(false);
-              if (e.key === "Enter") e.preventDefault(); // don't submit the form
-            }}
-          />
-          <div className="addr-list">
-            {hits === "loading" && (
-              <div className="addr-loading">
-                <i className="fa-solid fa-spinner fa-spin"></i> Loading {LABELS[step].toLowerCase()}…
-              </div>
-            )}
-            {hits === "error" && (
-              <div className="addr-no-result">
-                <i className="fa-solid fa-circle-exclamation"></i> Failed to load. Try again.
-              </div>
-            )}
-            {Array.isArray(hits) && (
-              <>
-                <div className="addr-step-header">
-                  <i className={`fa-solid fa-${ICONS[step]}`}></i> Select {LABELS[step]}
+    <div className="row row-address" ref={wrapper}>
+      {LABELS.map((label, i) => (
+        <div key={label} className={`field${open && step === i ? " focused" : ""}`}>
+          <label htmlFor={`address-${i}`}>{label}</label>
+          <div className="control">
+            <button
+              id={`address-${i}`}
+              type="button"
+              className={`trigger${open && step === i ? " open" : ""}`}
+              onClick={(e) => toggle(e, i)}
+              disabled={!enabled(i)}
+              aria-expanded={open && step === i}
+            >
+              <span className={`addr-text${picked[i] ? "" : " placeholder"}`}>
+                {picked[i]?.name ?? (i === 1 && noProvince && picked[0] ? "None" : "Select")}
+              </span>
+              <i className="fa-solid fa-chevron-down addr-chevron"></i>
+            </button>
+            {open && step === i && (
+              <div className="addr-dropdown open">
+                <input
+                  ref={search}
+                  type="text"
+                  className="addr-search"
+                  placeholder={`Search ${LABELS[step].toLowerCase()}…`}
+                  autoComplete="off"
+                  aria-label={`Search ${LABELS[step].toLowerCase()}`}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setOpen(false);
+                    if (e.key === "Enter") e.preventDefault(); // don't submit the form
+                  }}
+                />
+                <div className="addr-list">
+                  {hits === "loading" && (
+                    <div className="addr-loading">
+                      <i className="fa-solid fa-spinner fa-spin"></i> Loading {LABELS[step].toLowerCase()}…
+                    </div>
+                  )}
+                  {hits === "error" && (
+                    <div className="addr-no-result">
+                      <i className="fa-solid fa-circle-exclamation"></i> Failed to load. Try again.
+                    </div>
+                  )}
+                  {Array.isArray(hits) && (
+                    <>
+                      <div className="addr-step-header">
+                        <i className={`fa-solid fa-${ICONS[step]}`}></i> Select {LABELS[step]}
+                      </div>
+                      {hits.length === 0 && (
+                        <div className="addr-no-result">
+                          <i className="fa-solid fa-circle-exclamation"></i> No results found
+                        </div>
+                      )}
+                      {hits.map((item) => (
+                        <div
+                          key={item.code}
+                          className="addr-item"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            pick(item);
+                          }}
+                        >
+                          {item.name}
+                        </div>
+                      ))}
+                    </>
+                  )}
                 </div>
-                {hits.length === 0 && (
-                  <div className="addr-no-result">
-                    <i className="fa-solid fa-circle-exclamation"></i> No results found
-                  </div>
-                )}
-                {hits.map((item) => (
-                  <div
-                    key={item.code}
-                    className="addr-item"
-                    onMouseDown={(e) => {
-                      e.preventDefault();
-                      pick(item);
-                    }}
-                  >
-                    {item.name}
-                  </div>
-                ))}
-              </>
+              </div>
             )}
           </div>
         </div>
-      </div>
+      ))}
     </div>
   );
 }

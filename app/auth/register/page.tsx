@@ -15,14 +15,8 @@ export default function RegisterPage() {
 
         <RegisterForm />
 
-        <div className="divider"></div>
-
-        <p className="privacy-note">
-          <i className="fa-solid fa-lock"></i> Your personal health details are encrypted and kept private
-        </p>
-
         <p className="signin">
-          Already registered? <a href="/auth/login">Log in</a>
+          Already have an account? <a href="/auth/login">Sign in</a>
         </p>
       </div>
     </div>

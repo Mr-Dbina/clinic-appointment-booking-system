@@ -1,17 +1,53 @@
-/* Register page only, on top of login.css: two-column field grid, date-of-birth calendar, PSGC address picker. */
+/* Register page only, on top of login.css: four compact field rows, date-of-birth calendar, PSGC address columns. */
 
-.grid {
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 12px;
 }
-.grid .span-2 {
-  grid-column: 1 / -1;
+
+@media (min-width: 820px) {
+  .row-name {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .row-contact {
+    grid-template-columns: 0.85fr 1fr 1.15fr;
+  }
+  .row-address {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 @media (max-width: 560px) {
-  .grid {
+  .row {
     grid-template-columns: 1fr;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.actions .btn-register {
+  width: auto;
+  flex-shrink: 0;
+  padding: 0 28px;
+}
+
+@media (max-width: 560px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .actions .btn-register {
+    width: 100%;
   }
 }
 
@@ -19,13 +55,16 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 6px 12px;
   border-radius: 8px;
   background: #ecfdf5;
   border: 1px solid #a7f3d0;
   color: #065f46;
-  margin-bottom: 16px;
-  font-size: 13px;
+  font-size: 12.5px;
+}
+
+.signin {
+  margin-top: 10px;
 }
 
 .terms-row {
@@ -45,6 +84,10 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
+}
+.control .trigger:disabled {
+  cursor: default;
+  opacity: 0.6;
 }
 .control .trigger.placeholder,
 .trigger .placeholder {
@@ -248,11 +291,10 @@
 
 /* ---------- Address picker ---------- */
 
-.addr-icon,
 .addr-chevron {
   color: var(--muted);
 }
-#addressPillText {
+.addr-text {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -272,6 +314,7 @@
   top: calc(100% + 4px);
   left: 0;
   right: 0;
+  min-width: 240px;
   z-index: 20;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -291,7 +334,7 @@
 }
 
 .addr-list {
-  max-height: 260px;
+  max-height: 220px;
   overflow-y: auto;
   padding: 0 8px 8px;
 }
